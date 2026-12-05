@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoja de visita · Alfa Retiro</title>
+<style>
+:root{--bg:#f4f6f5;--paper:#fff;--ink:#15223b;--muted:#5b6678;--line:#dde3e8;--navy:#1d2f55;--on:#fff;--green:#2f6f52;--green-soft:#e3efe8;--red:#b3402f;--red-soft:#f6e3df;--amber:#b8781c;--amber-soft:#f6ecdb;--chip:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1622;--paper:#162131;--ink:#e7edf5;--muted:#9aa7b8;--line:#28364a;--navy:#2b4577;--green:#5fb48a;--green-soft:#183427;--red:#e27a68;--red-soft:#3b201b;--amber:#e0a54e;--amber-soft:#3a2c16;--chip:#1e2b3d}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;background:var(--paper)}
+header{flex:none;background:var(--navy);color:var(--on);padding:12px 16px calc(10px) 16px;padding-top:max(12px,env(safe-area-inset-top))}
+header .brand{font-weight:800;letter-spacing:.06em;font-size:.82rem;opacity:.9}
+header h1{margin:2px 0 8px;font-size:1.08rem;line-height:1.25}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
+.dots i.on{background:#fff}
+main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 24px}
+h2{font-size:1.25rem;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:.92rem}
+.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.field span{font-size:.86rem;font-weight:600;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel]{font:inherit;font-size:16px;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+input:focus{outline:3px solid color-mix(in srgb,var(--navy) 35%,transparent);border-color:var(--navy)}
+details{margin:6px 0 14px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;font-weight:600;font-size:.94rem}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 18px;background:var(--navy);color:var(--on);cursor:pointer;width:100%;text-align:center;text-decoration:none;display:block}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.wa{background:#1f9d55}
+.foot{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.err{color:var(--red);font-size:.9rem;min-height:1.2em;margin:4px 0 0}
+.box{border-radius:12px;padding:12px 14px;font-size:.95rem;background:var(--chip)}
+.box.warn{background:var(--amber-soft)}.box.bad{background:var(--red-soft)}.box.good{background:var(--green-soft)}
+/* lector */
+.reader{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hint{flex:none;padding:8px 16px;font-size:.88rem;background:var(--amber-soft);border-bottom:1px solid var(--line)}
+.doc{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px 90px;font-size:.96rem}
+.doc h1{font-size:1.05rem;line-height:1.3;margin:0 0 12px}
+.doc h2,.doc h3{font-size:1rem;margin:14px 0 6px}
+.doc p{text-align:justify;margin:0 0 10px}
+.doc table{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 12px}
+.doc td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+.doc td:first-child{width:30%;background:var(--chip)}
+.peek{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));border:0;border-radius:14px;padding:14px;background:var(--navy);color:var(--on);font:inherit;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;cursor:pointer}
+.peek.show{opacity:1;pointer-events:auto;transform:none;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateY(-3px)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94%;display:flex;flex-direction:column;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:5}
+.sheet.up{transform:none}
+.sheet .grip{flex:none;align-self:center;width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px 0 2px}
+.sheet .in{flex:1;overflow:auto;padding:6px 16px 8px;-webkit-overflow-scrolling:touch}
+.sheet .bar{flex:none;padding:8px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.sig{margin:8px 0 12px}
+.sig label{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:700;margin-bottom:4px}
+.sig label button{font:inherit;font-size:.82rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+canvas.pad{display:block;width:100%;height:150px;border:2px dashed var(--navy);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.opt{display:flex;gap:8px;margin:6px 0 4px}
+.opt button{flex:1;font:inherit;font-weight:700;padding:11px 8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.opt button.on{background:var(--navy);color:var(--on);border-color:var(--navy)}
+.cons{margin:0 0 12px;font-size:.92rem}
+.cons b{display:block}
+textarea.code{width:100%;height:84px;font:11px/1.3 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--chip);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><div class="brand">ALFA RETIRO · ALFA INMOBILIARIA</div><h1 id="hT">Hoja de visita</h1><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
+  <main id="main"></main>
+</div>
+<script>
+const TXT={"V": {"hoja": "<h1>HOJA DE VISITA E INFORMATIVA PARA INTERESADOS EN LA COMPRA<\/h1>\n<p><b>INMUEBLE SITO EN {{inmueble.direccion}}<\/b><\/p>\n<p><b>REFERENCIA: {{inmueble.ref}}<\/b><\/p>\n<p>{{FICHA}}<\/p>\n<p style=\"text-align:justify\">D. José Luis Opazo Díaz, titular de la oficina Alfa Inmobiliaria – Alfa Retiro (en adelante la inmobiliaria), cuyos datos figuran al margen, en cumplimiento del encargo de venta realizado por la propiedad, ha informado de las características del inmueble y de las condiciones para su adquisición, así como de la normativa vigente en materia de Consumo, incluido su derecho a solicitar, antes de firmar o de entregar cantidad alguna, la información del artículo 31 de la Ley 12/2023, por el derecho a la vivienda, a Don/Doña {{interesado.nombre}}, con DNI/NIE {{interesado.dni}} (en adelante el interesado), entregándole igualmente la información contenida en el presente documento. El interesado ha visitado el inmueble con la inmobiliaria en la fecha y hora indicadas junto a la firma, y manifiesta que lo ha conocido a través de ella.<\/p>\n<p style=\"text-align:justify\">Si existiese interés en la formalización de la compraventa, Interesado y Propietario, podrán negociar, pero siempre a través y con la mediación de la inmobiliaria, quien les asesorará en todo momento para alcanzar el mejor acuerdo posible entre las partes.<\/p>\n<p style=\"text-align:justify\">El interesado se compromete, por sí o por persona interpuesta, a realizar las gestiones encaminadas a comprar el inmueble visitado a través de la Inmobiliaria, durante los doce (12) meses siguientes a esta visita, habiendo sido ésta una condición esencial para que la inmobiliaria hubiera realizado esta visita y suministrado la información aportada. La visita y la intermediación no generan honorarios a cargo del interesado.<\/p>\n<p style=\"text-align:justify\">La nota simple del inmueble está a disposición del interesado.<\/p>\n<p>Vivienda libre, no sujeta a protección oficial: {{vivienda.libre}}<\/p>\n<p>Condiciones especiales de tramitación: {{condiciones}}<\/p>\n<p>De conformidad firman por duplicado, quedando un ejemplar en poder del interesado.<\/p>\n<p>En {{visita.lugar}}, a {{visita.fechaLarga}}, a las {{visita.hora}} horas.<\/p>\n", "rgpd": "<h1>PROTECCIÓN DE DATOS · INFORMACIÓN Y AUTORIZACIÓN<\/h1>\n<p><b>Documento independiente de la hoja de visita, con firma propia. Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD).<\/b> Interesado: {{interesado.nombre}} · DNI/NIE: {{interesado.dni}} · Inmueble visitado: {{inmueble.direccion}} · Ref. {{inmueble.ref}}<\/p>\n<table><tbody>\n<tr><td><b>Responsable<\/b><\/td><td>D. José Luis Opazo Díaz (Alfa Inmobiliaria – Alfa Retiro), NIF 44471847J, C/ Doctor Esquerdo 105, Local E, 28007 Madrid · info@alfaretiro.com<\/td><\/tr>\n<tr><td><b>Finalidades<\/b><\/td><td>Gestionar y acreditar la visita y la intermediación de la inmobiliaria; asesorarle sobre la compra del inmueble visitado y realizar los trámites administrativos, fiscales y contables necesarios. Solo si lo autoriza en el punto 2: enviarle información sobre nuevas viviendas y promociones.<\/td><\/tr>\n<tr><td><b>Gestión en el CRM<\/b><\/td><td>Sus datos de identificación y contacto, las visitas y sus conclusiones, esta hoja en PDF y sus preferencias de comunicación se registran y gestionan en el CRM de la inmobiliaria, una herramienta que funciona con la inteligencia artificial Claude (Anthropic), con fines exclusivos de gestión y organización de la actividad: agenda de visitas, seguimiento de su interés y comunicaciones con usted. La información se guarda en los servicios de Google Workspace de la inmobiliaria (Sheets, Drive, Gmail y Calendar). No se toman decisiones automatizadas que produzcan efectos jurídicos sobre usted.<\/td><\/tr>\n<tr><td><b>Legitimación<\/b><\/td><td>Medidas precontractuales a petición del interesado (art. 6.1.b RGPD); obligaciones legales, entre ellas la identificación de la Ley 10/2010 de prevención del blanqueo de capitales (art. 6.1.c); interés legítimo en acreditar la intermediación (art. 6.1.f); y, para las comunicaciones comerciales, su consentimiento (art. 6.1.a RGPD y art. 21 LSSI), voluntario y que no condiciona la visita (art. 6.3 LOPDGDD).<\/td><\/tr>\n<tr><td><b>Destinatarios y encargados<\/b><\/td><td>La propiedad del inmueble (su nombre, la fecha y las conclusiones de la visita); la notaría si se formaliza la compra; bancos y Administraciones públicas cuando lo exija la ley. Tratan los datos por cuenta de la inmobiliaria, como encargados del tratamiento, Anthropic (Claude) y Google; puede haber transferencias internacionales a EE. UU., amparadas en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo de la Comisión Europea.<\/td><\/tr>\n<tr><td><b>Conservación<\/b><\/td><td>Mientras dure la gestión de la venta y, después, los plazos legales de prescripción; diez años si se formaliza la compra (Ley 10/2010). Los datos para comunicaciones comerciales, hasta que retire su consentimiento.<\/td><\/tr>\n<tr><td><b>Derechos<\/b><\/td><td>Acceso, rectificación, supresión, oposición, limitación del tratamiento, portabilidad y a no ser objeto de decisiones automatizadas, escribiendo a info@alfaretiro.com o a la dirección del responsable. Puede retirar su consentimiento en cualquier momento y reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).<\/td><\/tr>\n<\/tbody><\/table>\n"}, "A": {"hoja": "<h1>HOJA DE VISITA E INFORMATIVA PARA INTERESADOS EN EL ALQUILER<\/h1>\n<p><b>INMUEBLE SITO EN {{inmueble.direccion}}<\/b><\/p>\n<p><b>REFERENCIA: {{inmueble.ref}}<\/b><\/p>\n<p>{{FICHA}}<\/p>\n<p style=\"text-align:justify\">D. José Luis Opazo Díaz, titular de la oficina Alfa Inmobiliaria – Alfa Retiro (en adelante la inmobiliaria), cuyos datos figuran al margen, en cumplimiento del encargo de gestión del alquiler realizado por la propiedad, ha informado de las características del inmueble y de las condiciones del arrendamiento (renta, fianza, garantías adicionales, duración y gastos), así como de la normativa vigente en materia de Consumo y de arrendamientos urbanos, incluido su derecho a solicitar, antes de firmar o de entregar cantidad alguna, la información que la ley exige al arrendador, a Don/Doña {{interesado.nombre}}, con DNI/NIE {{interesado.dni}} (en adelante el interesado), entregándole igualmente la información contenida en el presente documento. El interesado ha visitado el inmueble con la inmobiliaria en la fecha y hora indicadas junto a la firma, y manifiesta que lo ha conocido a través de ella.<\/p>\n<p style=\"text-align:justify\">Si existiese interés en la formalización del contrato de arrendamiento, Interesado y Propietario, podrán negociar, pero siempre a través y con la mediación de la inmobiliaria, quien les asesorará en todo momento para alcanzar el mejor acuerdo posible entre las partes.<\/p>\n<p style=\"text-align:justify\">El interesado se compromete, por sí o por persona interpuesta, a realizar las gestiones encaminadas a alquilar el inmueble visitado a través de la Inmobiliaria, durante los doce (12) meses siguientes a esta visita, habiendo sido ésta una condición esencial para que la inmobiliaria hubiera realizado esta visita y suministrado la información aportada. La visita, la intermediación y la formalización del contrato no generan honorarios a cargo del interesado.<\/p>\n<p style=\"text-align:justify\"><b>Estudio de solvencia.<\/b> Si el interesado desea optar al alquiler, la inmobiliaria estudiará su solvencia como candidato a inquilino. Para ello, y solo si lo autoriza expresamente en el punto 3 de la protección de datos, la inmobiliaria podrá consultar a su nombre, a través de la plataforma de Idealista, los ficheros de solvencia patrimonial y de inquilinos morosos, y cotejar la documentación que el interesado aporte (identificación, nóminas, contrato de trabajo, declaración de la renta u otra equivalente). El resultado se utilizará únicamente para valorar su candidatura y se comunicará a la propiedad del inmueble. El interesado puede negarse o retirar la autorización en cualquier momento, sin que ello afecte a la visita; en ese caso la inmobiliaria no podrá tramitar su solicitud de alquiler.<\/p>\n<p style=\"text-align:justify\">Las condiciones del alquiler y la documentación de la vivienda están a disposición del interesado.<\/p>\n<p>Vivienda libre, no sujeta a protección oficial: {{vivienda.libre}}<\/p>\n<p>Condiciones especiales de tramitación: {{condiciones}}<\/p>\n<p>De conformidad firman por duplicado, quedando un ejemplar en poder del interesado.<\/p>\n<p>En {{visita.lugar}}, a {{visita.fechaLarga}}, a las {{visita.hora}} horas.<\/p>\n", "rgpd": "<h1>PROTECCIÓN DE DATOS · INFORMACIÓN Y AUTORIZACIÓN<\/h1>\n<p><b>Documento independiente de la hoja de visita, con firma propia. Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD).<\/b> Interesado: {{interesado.nombre}} · DNI/NIE: {{interesado.dni}} · Inmueble visitado: {{inmueble.direccion}} · Ref. {{inmueble.ref}}<\/p>\n<table><tbody>\n<tr><td><b>Responsable<\/b><\/td><td>D. José Luis Opazo Díaz (Alfa Inmobiliaria – Alfa Retiro), NIF 44471847J, C/ Doctor Esquerdo 105, Local E, 28007 Madrid · info@alfaretiro.com<\/td><\/tr>\n<tr><td><b>Finalidades<\/b><\/td><td>Gestionar y acreditar la visita y la intermediación de la inmobiliaria; asesorarle sobre el alquiler del inmueble visitado y realizar los trámites administrativos, fiscales y contables necesarios. Solo si lo autoriza en el punto 3: estudiar su solvencia como candidato a inquilino, incluida la consulta de ficheros de solvencia y de inquilinos morosos a través de Idealista. Solo si lo autoriza en el punto 2: enviarle información sobre nuevas viviendas y promociones.<\/td><\/tr>\n<tr><td><b>Gestión en el CRM<\/b><\/td><td>Sus datos de identificación y contacto, las visitas y sus conclusiones, esta hoja en PDF y sus preferencias de comunicación se registran y gestionan en el CRM de la inmobiliaria, una herramienta que funciona con la inteligencia artificial Claude (Anthropic), con fines exclusivos de gestión y organización de la actividad: agenda de visitas, seguimiento de su interés y comunicaciones con usted. La información se guarda en los servicios de Google Workspace de la inmobiliaria (Sheets, Drive, Gmail y Calendar). No se toman decisiones automatizadas que produzcan efectos jurídicos sobre usted.<\/td><\/tr>\n<tr><td><b>Legitimación<\/b><\/td><td>Medidas precontractuales a petición del interesado (art. 6.1.b RGPD); obligaciones legales, entre ellas la identificación de la Ley 10/2010 de prevención del blanqueo de capitales (art. 6.1.c); interés legítimo en acreditar la intermediación (art. 6.1.f); y, para el estudio de solvencia y las comunicaciones comerciales, su consentimiento (art. 6.1.a RGPD y art. 21 LSSI), voluntario y que no condiciona la visita (art. 6.3 LOPDGDD).<\/td><\/tr>\n<tr><td><b>Destinatarios y encargados<\/b><\/td><td>La propiedad del inmueble (su nombre, la fecha y las conclusiones de la visita y, si lo autoriza, el resultado del estudio de solvencia); Idealista, para la consulta de solvencia solicitada por el interesado; bancos y Administraciones públicas cuando lo exija la ley. Tratan los datos por cuenta de la inmobiliaria, como encargados del tratamiento, Anthropic (Claude) y Google; puede haber transferencias internacionales a EE. UU., amparadas en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo de la Comisión Europea.<\/td><\/tr>\n<tr><td><b>Conservación<\/b><\/td><td>Mientras dure la gestión de la venta y, después, los plazos legales de prescripción; diez años si se formaliza el alquiler (Ley 10/2010). Los datos para comunicaciones comerciales, hasta que retire su consentimiento.<\/td><\/tr>\n<tr><td><b>Derechos<\/b><\/td><td>Acceso, rectificación, supresión, oposición, limitación del tratamiento, portabilidad y a no ser objeto de decisiones automatizadas, escribiendo a info@alfaretiro.com o a la dirección del responsable. Puede retirar su consentimiento en cualquier momento y reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).<\/td><\/tr>\n<\/tbody><\/table>\n"}};
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+/* ---- enlace: #hv-<hex> con los datos y la caducidad; la suma final evita retoques por descuido ---- */
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,"0");}
+function decodeTok(hash){
+  var m=/^#?hv-([0-9a-f]+)$/.exec(String(hash||"")); if(!m||m[1].length<20||m[1].length%2) return null;
+  var hex=m[1], body=hex.slice(0,-8), ck=hex.slice(-8); if(body.length%2) return null;
+  try{ var by=new Uint8Array(body.length/2); for(var i=0;i<by.length;i++) by[i]=parseInt(body.substr(i*2,2),16);
+    var js=new TextDecoder().decode(by); if(fnv(js+"AR26hv")!==ck) return null; var o=JSON.parse(js); if(!o||!o.i||!o.e||(o.o!=="A"&&o.o!=="V")) return null; return o; }catch(e){ return null; } }
+var T=null, S=null, step=0;
+function expired(){ return !T||Date.now()/60000>T.e; }
+function fmtHasta(){ var d=new Date(T.e*60000); return d.toLocaleDateString("es-ES",{day:"numeric",month:"long"})+" a las "+d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}); }
+function setHead(t,n){ var D=T&&T.m==="D"; if(D){ n={0:0,2:1,3:2}[n]; if(n===undefined) n=-1; } $("#hT").textContent=t; var ds=document.querySelectorAll("#dots i"); for(var i=0;i<ds.length;i++){ ds[i].className=i<=n?"on":""; ds[i].style.display=(D&&i===3)?"none":""; } }
+function pdAdapt(h){ return String(h||"").replace("Documento independiente de la hoja de visita, con firma propia.","Documento independiente, con firma propia.").replace("Inmueble visitado:","Inmueble por el que consulta:").replace("Gestionar y acreditar la visita y la intermediación de la inmobiliaria;","Gestionar su consulta y la intermediación de la inmobiliaria;").replace("no condiciona la visita (art. 6.3 LOPDGDD)","no condiciona su consulta (art. 6.3 LOPDGDD)").replace(/no afecta a la visita/g,"no afecta a su consulta").replace("la visita no se ve afectada, pero","su consulta no se ve afectada, pero"); }
+function waNum(){ var w=String(T&&T.w||"").replace(/\D/g,""); if(w.length===9) w="34"+w; return w; }
+/* ---- pantallas de aviso ---- */
+function bad(title,msg){ setHead("Hoja de visita",-1); $("#main").innerHTML='<div class="scroll"><h2>'+esc(title)+'</h2><div class="box bad">'+msg+'</div></div>'; }
+function showExpired(){ var w=waNum(); setHead("Hoja de visita",-1);
+  $("#main").innerHTML='<div class="scroll"><h2>Este enlace ha caducado</h2><div class="box warn">Por seguridad, la hoja de visita solo se puede firmar durante un día desde que se envía. Pídele a José Luis que te mande otro enlace y la firmas en un momento.</div></div>'+(w?'<div class="foot"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent("Hola, José Luis. El enlace de la hoja de visita ha caducado. ¿Me lo puedes volver a enviar?")+'">Pedir otro enlace por WhatsApp</a></div>':""); }
+/* ---- estado ---- */
+function fresh(){ return {n:T.n||"",dni:"",tel:"",email:"",dom:"",n2:"",d2:"",sig:{},cons:{t:"",c:"",s:""}}; }
+function today(){ return new Date(); }
+function fechaLarga(d){ return d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}); }
+function hhmm(d){ return d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}); }
+function fill(html,withName){
+  var d=today(), nm=S.n||"…………………", dni=S.dni||"…………………", vpo=T.v?"SÍ [  ]   NO [X]":"SÍ [X]   NO [  ]";
+  var map={"inmueble.direccion":T.d||"","inmueble.ref":T.r||"—","interesado.nombre":nm,"interesado.dni":dni,"vivienda.libre":vpo,"condiciones":"Ninguna","visita.lugar":"Madrid","visita.fechaLarga":fechaLarga(d),"visita.hora":hhmm(d)};
+  return html.replace(/<p>\s*\{\{(FICHA|COMPACTO|SALTO|FIRMAS)\}\}\s*<\/p>/g,"").replace(/\{\{([\w.]+)\}\}/g,function(m,k){ return k in map?esc(map[k]):""; }); }
+/* ---- paso 1: datos ---- */
+function viewDatos(){ step=0; setHead(T.m==="D"?"Protección de datos":(T.o==="A"?"Hoja de visita · Alquiler":"Hoja de visita · Venta"),0);
+  $("#main").innerHTML='<div class="scroll"><h2>Tus datos</h2><p class="muted">'+(T.m==="D"?"Consulta sobre":"Visita a")+' <b>'+esc(T.d)+'</b>. Son solo cuatro datos y la firma; tarda un par de minutos. Enlace activo hasta el '+esc(fmtHasta())+'.</p>'+
+   '<label class="field"><span>Nombre y apellidos</span><input type="text" id="fN" autocomplete="name" value="'+esc(S.n)+'"></label>'+
+   '<label class="field"><span>DNI / NIE</span><input type="text" id="fD" autocomplete="off" autocapitalize="characters" value="'+esc(S.dni)+'"></label>'+
+   '<label class="field"><span>Teléfono</span><input type="tel" id="fT" autocomplete="tel" inputmode="tel" value="'+esc(S.tel)+'"></label>'+
+   '<label class="field"><span>Email</span><input type="email" id="fE" autocomplete="email" inputmode="email" value="'+esc(S.email)+'"></label>'+
+   '<label class="field"><span>Domicilio</span><input type="text" id="fM" autocomplete="street-address" value="'+esc(S.dom)+'"></label>'+
+   '<details'+(S.n2?" open":"")+'><summary>¿Vienes con otra persona que también va a firmar?</summary><label class="field" style="margin-top:8px"><span>Nombre y apellidos de la segunda persona</span><input type="text" id="fN2" value="'+esc(S.n2)+'"></label><label class="field"><span>DNI / NIE</span><input type="text" id="fD2" autocapitalize="characters" value="'+esc(S.d2)+'"></label></details>'+
+   '<p class="err" id="eD"></p></div><div class="foot"><button class="btn" id="bD">Continuar</button></div>';
+  $("#bD").onclick=function(){ S.n=$("#fN").value.trim(); S.dni=$("#fD").value.trim().toUpperCase(); S.tel=$("#fT").value.trim(); S.email=$("#fE").value.trim(); S.dom=$("#fM").value.trim(); S.n2=$("#fN2").value.trim(); S.d2=$("#fD2").value.trim().toUpperCase();
+    var e=""; if(S.n.split(/\s+/).length<2) e="Escribe tu nombre y apellidos."; else if(S.dni.length<8) e="Escribe tu DNI o NIE."; else if(S.tel.replace(/\D/g,"").length<9) e="Escribe un teléfono de 9 cifras."; else if(S.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email)) e="Ese email no parece válido."; else if(S.n2&&S.d2.length<8) e="Falta el DNI de la segunda persona.";
+    $("#eD").textContent=e; if(e) return; if(expired()) return showExpired(); S.sig={}; viewRead(T.m==="D"?2:1); }; }
+/* ---- lector + firma que sube sola al terminar de leer ---- */
+function inkPad(cv){ var ctx=cv.getContext("2d"), W=400,H=140, strokes=[], cur=null, ink=false, dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  function size(){ var r=cv.getBoundingClientRect(); if(!r.width) return; cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0); ctx.lineWidth=2.4; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#0b1b3a"; strokes.forEach(function(s){ draw(s); }); }
+  function draw(s){ ctx.beginPath(); for(var i=0;i<s.length;i+=2){ if(i===0) ctx.moveTo(s[0],s[1]); else ctx.lineTo(s[i],s[i+1]); } if(s.length===2) ctx.lineTo(s[0]+.1,s[1]); ctx.stroke(); }
+  function pt(e){ var r=cv.getBoundingClientRect(); return [Math.max(0,Math.min(W,Math.round((e.clientX-r.left)/r.width*W))),Math.max(0,Math.min(H,Math.round((e.clientY-r.top)/r.height*H)))]; }
+  cv.addEventListener("pointerdown",function(e){ e.preventDefault(); try{cv.setPointerCapture(e.pointerId);}catch(x){} cur=pt(e); strokes.push(cur); draw(cur); });
+  cv.addEventListener("pointermove",function(e){ if(!cur) return; e.preventDefault(); var p=pt(e), n=cur.length, dx=p[0]-cur[n-2], dy=p[1]-cur[n-1]; if(dx*dx+dy*dy<4) return; cur.push(p[0],p[1]); ctx.beginPath(); ctx.moveTo(cur[n-2],cur[n-1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); });
+  function up(){ if(!cur) return; cur=null; ink=true; cv.dispatchEvent(new Event("ink")); }
+  cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
+  var api={ has:function(){ return strokes.length>0; }, clear:function(){ strokes=[]; ink=false; size(); ctx.clearRect(0,0,W,H); cv.dispatchEvent(new Event("ink")); }, get:function(){ return strokes.map(function(s){ var o=[s[0],s[1]]; for(var i=2;i<s.length;i+=2) o.push(s[i]-s[i-2],s[i+1]-s[i-1]); return o; }); }, size:size };
+  setTimeout(size,0); window.addEventListener("resize",size); return api; }
+function viewRead(n){ step=n; var rg=n===2, who=[S.n]; if(S.n2) who.push(S.n2);
+  setHead(rg?"Protección de datos":"Hoja de visita · "+(T.o==="A"?"Alquiler":"Venta"),n);
+  var html=fill(T.m==="D"?pdAdapt(TXT[T.o].rgpd):TXT[T.o][rg?"rgpd":"hoja"]);
+  var pads=who.map(function(w,i){ var k=(rg?"r":"s")+(i+1); return '<div class="sig"><label><span>Firma de '+esc(w)+'</span><button type="button" data-clr="'+k+'">Borrar</button></label><canvas class="pad" data-k="'+k+'" aria-label="Recuadro de firma de '+esc(w)+'"></canvas></div>'; }).join("");
+  var cons="";
+  if(rg){ var opt=function(k,l){ return '<div class="opt" data-c="'+k+'"><button type="button" data-v="Sí" class="'+(S.cons[k]==="Sí"?"on":"")+'">SÍ</button><button type="button" data-v="No" class="'+(S.cons[k]==="No"?"on":"")+'">NO</button></div>'; };
+    cons='<div class="cons"><b>1. Tratamiento de datos (obligatorio)</b>He leído la información y autorizo el tratamiento de mis datos personales para las finalidades indicadas, incluido su registro y gestión en el CRM de la inmobiliaria.'+opt("t")+'</div>'+
+      '<div class="cons"><b>2. Nuevas viviendas y promociones (opcional)</b>Autorizo a Alfa Retiro a enviarme información sobre nuevas viviendas y promociones por email, teléfono o WhatsApp. No marcarlo no afecta a '+(T.m==="D"?"su consulta":"la visita")+'.'+opt("c")+'</div>'+
+      (T.o==="A"?'<div class="cons"><b>3. Estudio de solvencia (para tramitar el alquiler)</b>Autorizo a Alfa Retiro a estudiar mi solvencia como candidato a inquilino, incluida la consulta de ficheros de solvencia y de inquilinos morosos a través de Idealista, y a comunicar el resultado a la propiedad. Si marco NO, no se podrá tramitar mi solicitud de alquiler.'+opt("s")+'</div>':""); }
+  $("#main").innerHTML='<div class="reader"><div class="hint">📖 Lee hasta el final: <b>al terminar, la firma sube sola</b>.</div><div class="doc" id="doc" tabindex="0">'+html+'<div id="endm" style="height:1px"></div></div>'+
+    '<button class="peek" id="peek" type="button">Sigue bajando para firmar ↑</button>'+
+    '<div class="sheet" id="sheet" role="dialog" aria-label="Firma"><div class="grip"></div><div class="in" id="shIn">'+cons+pads+'<p class="err" id="eS"></p></div><div class="bar"><button class="btn" id="bS" disabled>'+(rg?"Firmar y continuar":"Firmar la hoja y continuar")+'</button><button class="btn ghost" id="bR" type="button">Volver a leer</button></div></div></div>';
+  var doc=$("#doc"), sheet=$("#sheet"), peek=$("#peek"), reached=false, raised=false;
+  function atBottom(){ return doc.scrollTop+doc.clientHeight>=doc.scrollHeight-8; }
+  function raise(){ if(raised) return; raised=true; sheet.classList.add("up"); peek.classList.remove("show"); var c=$("canvas.pad",sheet); if(c) setTimeout(function(){ pads_.forEach(function(p){ p.size(); }); },420); }
+  function lower(){ raised=false; sheet.classList.remove("up"); if(reached) peek.classList.add("show"); doc.focus({preventScroll:true}); }
+  doc.addEventListener("scroll",function(){ if(atBottom()){ reached=true; if(!raised) peek.classList.add("show"); } else if(!raised){ peek.classList.remove("show"); } },{passive:true});
+  doc.addEventListener("wheel",function(e){ if(reached&&atBottom()&&e.deltaY>0) raise(); },{passive:true});
+  var ty=null; doc.addEventListener("touchstart",function(e){ ty=e.touches[0].clientY; },{passive:true});
+  doc.addEventListener("touchmove",function(e){ if(ty===null) return; var dy=ty-e.touches[0].clientY; if(dy>10&&atBottom()){ reached=true; raise(); ty=null; } },{passive:true});
+  doc.addEventListener("keydown",function(e){ if(atBottom()&&(e.key==="ArrowDown"||e.key==="PageDown"||e.key==="End"||e.key===" ")){ reached=true; raise(); } });
+  peek.onclick=function(){ reached=true; raise(); };
+  $("#bR").onclick=lower;
+  sheet.addEventListener("click",function(e){ var cl=e.target.closest("[data-clr]"); if(cl){ var q=pads_.filter(function(p){ return p.k===cl.dataset.clr; })[0]; if(q) q.clear(); } });
+  var pads_=[].slice.call(sheet.querySelectorAll("canvas.pad")).map(function(cv){ var p=inkPad(cv); p.k=cv.dataset.k; cv.addEventListener("ink",check); return p; });
+  function check(){ var ok=pads_.every(function(p){ return p.has(); }); if(rg) ok=ok&&S.cons.t==="Sí"; $("#bS").disabled=!ok; $("#eS").textContent=(rg&&S.cons.t==="No")?"Sin autorizar el tratamiento de datos no se puede completar "+(T.m==="D"?"este documento.":"la hoja de visita."):""; }
+  sheet.addEventListener("click",function(e){ var b=e.target.closest(".opt button"); if(!b) return; var k=b.parentNode.dataset.c; S.cons[k]=(S.cons[k]===b.dataset.v&&k!=="t")?"":b.dataset.v; [].forEach.call(b.parentNode.children,function(x){ x.className=(S.cons[k]===x.dataset.v)?"on":""; }); check(); });
+  $("#bS").onclick=function(){ if(expired()) return showExpired(); pads_.forEach(function(p){ S.sig[p.k]=p.get(); }); if(rg) viewSend(); else viewRead(2); };
+  setTimeout(function(){ if(doc.scrollHeight<=doc.clientHeight+8){ reached=true; peek.classList.add("show"); } check(); },60);
+  doc.scrollTop=0; }
+/* ---- envío: código firmado por WhatsApp ---- */
+function b64(u8){ var s=""; for(var i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); }
+async function buildCode(){
+  var o={v:1,i:T.i,e:T.e,l:T.l||"",p:T.p||"",c:T.c||"",o:T.o,m:T.m||"",ts:Date.now(),d:{n:S.n,dni:S.dni,tel:S.tel,em:S.email,dom:S.dom,n2:S.n2,d2:S.d2},k:S.cons,sg:S.sig};
+  var raw=new TextEncoder().encode(JSON.stringify(o)), out=raw, pre="HV0:";
+  try{ if(window.CompressionStream){ var cs=new CompressionStream("deflate-raw"), w=cs.writable.getWriter(); w.write(raw); w.close(); out=new Uint8Array(await new Response(cs.readable).arrayBuffer()); pre="HV1:"; } }catch(e){ out=raw; pre="HV0:"; }
+  return pre+b64(out); }
+async function viewSend(){ step=3; setHead("Enviar",3);
+  $("#main").innerHTML='<div class="scroll"><h2>Último paso</h2><div class="box">Preparando tu hoja firmada…</div></div>';
+  var code; try{ code=await buildCode(); }catch(e){ return bad("No se pudo preparar la hoja","Prueba de nuevo o escribe a José Luis."); }
+  var w=waNum(), msg="Hola, José Luis. Soy "+S.n+". Te envío firmada "+(T.m==="D"?"la hoja de protección de datos por mi consulta sobre ":"la hoja de visita de ")+T.d+". No cambies nada del código de abajo: es mi firma.\n\n"+code;
+  var url=w?"https://wa.me/"+w+"?text="+encodeURIComponent(msg):"";
+  $("#main").innerHTML='<div class="scroll"><h2>¡Ya está firmada!</h2><p>Falta un último gesto: <b>enviar la hoja firmada a José Luis por WhatsApp</b>. Pulsa el botón verde, se abrirá WhatsApp con el mensaje ya escrito y solo tienes que darle a enviar.</p>'+
+    '<div class="box good">'+(T.m==="D"?"Protección de datos":"Hoja de visita")+' de <b>'+esc(T.d)+'</b> firmada por '+esc(S.n)+(S.n2?" y "+esc(S.n2):"")+'.</div>'+
+    '<p class="muted" style="margin-top:12px">Si no se abre WhatsApp, pulsa «Copiar mensaje» y pégalo en tu chat con José Luis (el código largo debe ir completo).</p>'+
+    '<details style="margin-top:10px"><summary>Ver el mensaje</summary><textarea class="code" id="cd" readonly></textarea></details></div>'+
+    '<div class="foot">'+(url?'<a class="btn wa" id="bW" target="_blank" rel="noopener" href="'+esc(url)+'">Enviar por WhatsApp</a>':"")+'<button class="btn ghost" id="bC" type="button">Copiar mensaje</button></div>';
+  $("#cd").value=msg;
+  $("#bC").onclick=async function(){ var ok=false; try{ await navigator.clipboard.writeText(msg); ok=true; }catch(e){} if(!ok){ var t=$("#cd"); $("details").open=true; t.focus(); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} } this.textContent=ok?"Copiado ✓":"Selecciona el texto y cópialo"; };
+  var bw=$("#bW"); if(bw) bw.addEventListener("click",function(){ setTimeout(function(){ var s=$(".scroll"); if(s) s.insertAdjacentHTML("beforeend",'<div class="box" style="margin-top:12px">Cuando hayas pulsado enviar en WhatsApp, ya no tienes que hacer nada más. ¡Gracias!</div>'); },400); }); }
+/* ---- arranque ---- */
+function boot(){ T=decodeTok(location.hash);
+  if(!T){ bad("Enlace no válido","Este enlace está incompleto o no es correcto. Abre el enlace que te envió José Luis por WhatsApp tal y como lo recibiste."); return; }
+  if(expired()){ showExpired(); return; }
+  S=fresh(); viewDatos(); }
+window.addEventListener("hashchange",boot);
+boot();
+})();
+</script>
+</body>
+</html>
